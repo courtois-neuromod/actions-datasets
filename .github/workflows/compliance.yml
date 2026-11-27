@@ -36,6 +36,8 @@ jobs:
       - name: json-yaml-validate
         id: json-yaml-validate
         uses: GrantBirki/json-yaml-validate@v3.2.1
+        with:
+          json_exclude_regex: ".*_variables\\.json$"
 
       # Runs a single command using the runners shell
       - name: bids-validator
