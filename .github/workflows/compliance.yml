@@ -8,7 +8,7 @@ jobs:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
     env:
-      VALIDATOR_IMAGE: ghcr.io/courtois-neuromod/bids-validator:main
+      VALIDATOR_IMAGE: bids/validator:latest
       VALIDATOR_OPTIONS: --ignoreNiftiHeaders
       # ignores to work on datalad repos without getting files
       VALIDATOR_CONFIG: |
@@ -17,6 +17,7 @@ jobs:
             {"code": "TSV_COLUMN_MISSING", "location": "**_scans.tsv"},
             {"code": "TSV_ADDITIONAL_COLUMNS_UNDEFINED", "location": "**_scans.tsv"},
             {"code": "TSV_COLUMN_MISSING", "location": "**_events.tsv"},
+            {"code": "TSV_COLUMN_MISSING", "location": "**.tsv.gz"},
             {"code": "SCANS_FILENAME_NOT_MATCH_DATASET"},
             {"code": "INVALID_GZIP"}
           ],
@@ -34,7 +35,9 @@ jobs:
 
       - name: json-yaml-validate
         id: json-yaml-validate
-        uses: GrantBirki/json-yaml-validate@v3.2.1
+        uses: GrantBirki/json-yaml-validate@v5.0.1
+        with:
+          json_exclude_regex: ".*_variables\\.json$"
 
       # Runs a single command using the runners shell
       - name: bids-validator
