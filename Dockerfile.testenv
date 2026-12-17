@@ -7,7 +7,12 @@ RUN python3 -m venv /opt/venv && source /opt/venv/bin/activate && \
   pip install --no-cache-dir datalad pytest pytest-order pytest-subtests ssh_agent_setup
 
 FROM alpine:3.25.1
-RUN apk add --no-cache git openssh-client git-annex python3
+RUN apk add --no-cache git openssh-client python3
+RUN apk add --no-cache \
+  --repository=https://dl-cdn.alpinelinux.org/alpine/edge/main \
+  --repository=https://dl-cdn.alpinelinux.org/alpine/edge/community \
+  git-annex
+
 COPY --from=builder /opt/venv /opt/venv
 
 ENV PATH=/opt/venv/bin:$PATH
